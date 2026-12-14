@@ -160,7 +160,7 @@
     .plat.primary:hover { background:var(--cream-2); color:var(--cobalt); }
 
     /* ── Bio ── */
-    .bio-grid { display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(28px,5vw,60px); align-items:start; }
+    .bio-grid { display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(28px,5vw,60px); align-items:start; }
     .brand-art { position:relative; aspect-ratio:3/4; overflow:hidden; border:3px solid var(--ink); background:var(--cream); box-shadow:12px 12px 0 0 var(--orange); }
     .brand-art img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
     .brand-art .tag { position:absolute; left:0; bottom:0; background:var(--ink); color:var(--cream-2); font-family:var(--pixel); font-size:0.56rem; text-transform:uppercase; padding:6px 10px; }
@@ -175,8 +175,16 @@
     .bio-meta { display:flex; flex-wrap:wrap; gap:9px; margin-top:clamp(22px,3vw,28px); }
 
     /* ── Spotlight / Último lanzamiento ── */
+    .spot-lyric { font-family:var(--body); font-weight:800; font-size:clamp(1rem,1.6vw,1.18rem); line-height:1.45; color:var(--ink); margin:clamp(20px,3vw,26px) 0 clamp(22px,3vw,28px); padding-left:18px; border-left:3px solid var(--orange); text-wrap:pretty; }
+    /* efecto crecer al pasar el mouse — igual que la portada del hero */
+    .spot-cover, .brand-art, .gallery-item { transform-origin:center; transition:transform .42s cubic-bezier(.2,.7,.2,1), box-shadow .42s; will-change:transform; }
+    @media (hover:hover) and (pointer:fine) {
+      .spot-cover:hover { transform:scale(1.05); box-shadow:22px 22px 0 0 var(--green); z-index:20; }
+      .brand-art:hover { transform:scale(1.05); box-shadow:18px 18px 0 0 var(--orange); z-index:20; }
+      .gallery-item:hover { transform:scale(1.045); box-shadow:0 26px 52px -16px rgba(28,26,24,.55); z-index:20; }
+    }
     .spot-section { }
-    .spotlight-grid { display:grid; grid-template-columns:minmax(0,420px) 1fr; gap:clamp(28px,5vw,56px); align-items:start; }
+    .spotlight-grid { display:grid; grid-template-columns:minmax(0,clamp(420px,38vw,520px)) 1fr; gap:clamp(28px,5vw,56px); align-items:start; }
     .spot-cover { position:relative; aspect-ratio:1/1; overflow:hidden; border:3px solid var(--ink); background:var(--cream); box-shadow:14px 14px 0 0 var(--green); }
     .spot-cover img { width:100%; height:100%; object-fit:cover; display:block; }
     .spot-badge { position:absolute; top:0; left:0; background:var(--gold); color:var(--ink); font-family:var(--pixel); font-size:0.58rem; letter-spacing:0.02em; text-transform:uppercase; padding:8px 12px; border-right:3px solid var(--ink); border-bottom:3px solid var(--ink); }
@@ -292,12 +300,11 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: 1fr 2fr;
-      grid-template-rows: 320px 260px;
+      grid-template-rows: clamp(340px,32vw,480px) clamp(280px,26vw,380px);
       gap: 12px;
     }
     .gallery-item { position:relative; overflow:hidden; border:3px solid var(--ink); background:var(--cream); }
-    .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease; }
-    .gallery-item:hover img { transform:scale(1.04); }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; }
     .gallery-item.tall { grid-row: 1 / span 2; }
     .gallery-item.wide { grid-column: 2; grid-row: 1; }
     .gallery-item.sq   { grid-column: 2; grid-row: 2; }
@@ -362,7 +369,7 @@
       .ficha-top { flex-direction:column; align-items:flex-start; }
       .stream-in { flex-direction:column; align-items:flex-start; gap:16px; }
       .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
-      .gallery-item.tall, .gallery-item.wide, .gallery-item.sq { grid-column: 1; grid-row: auto; height: 260px; }
+      .gallery-item.tall, .gallery-item.wide, .gallery-item.sq { grid-column: 1; grid-row: auto; height: clamp(280px,58vw,360px); }
       .live-row { grid-template-columns:72px 1fr; gap:14px 16px; }
       .live-city { grid-column:2; }
       .live-cta { grid-column:2; justify-self:start; margin-top:4px; }
@@ -387,7 +394,7 @@
       <div class="row">
         <div class="mark">PURPUL<span>·</span>MATE</div>
         <div class="pixel">Electronic Press Kit</div>
-        <div class="pixel co coord">CAT PM-013 / Música Nacional Col.</div>
+        <div class="pixel co coord">CAT PM-014 / Música Nacional Col.</div>
       </div>
     </div>
   </div>
@@ -416,7 +423,7 @@
       <div class="cover-col reveal" style="transition-delay:.14s">
         <div class="cover">
           <img src="assets/cover-main.jpg" alt="Purpulmate — arte de portada">
-          <div class="tag"><span class="pixel">Identidad</span><span class="pixel or">PM-013</span></div>
+          <div class="tag"><span class="pixel">Identidad</span><span class="pixel or">PM-014</span></div>
         </div>
       </div>
     </div>
@@ -457,6 +464,9 @@
         <p>
           Su catálogo recorre territorios del <strong>rap instrumental</strong>, la experimentación electrónica, el sampleo orgánico y el <strong>cantautorismo</strong>, siempre anclado a una estética que reconoce la ciudad y la transforma. Como ingeniero produce, mezcla y masteriza sus propios lanzamientos, y ha trabajado como técnico para artistas de la escena independiente colombiana, aportando su firma sonora a proyectos de distintos géneros.
         </p>
+        <p>
+          En 2026 lanzó <strong>De vértice a vórtice</strong> junto a Wayra y abrió el ciclo <em>Sampérnico</em> con <strong>Como Samsa en el colchón</strong> y <strong>Presunto</strong> —ambas con Samperro F1N0—, sencillos que anticipan el EP <strong>El tiempo – Magio Vol. 1</strong>. En paralelo lleva sus canciones al formato de <strong>sesión en vivo</strong>, con guitarra, voz y banda.
+        </p>
 
         <div class="bio-credo">Bogotá como punto de partida.<br><em>El sonido como lenguaje universal.</em></div>
 
@@ -476,32 +486,35 @@
   <section class="wrap spot-section" data-screen-label="spotlight">
     <div class="sec-head reveal">
       <div class="sec-idx">§ 02 / Último lanzamiento</div>
-      <h2 class="sec-title">De vértice<br><em>a vórtice</em></h2>
+      <h2 class="sec-title">Pre<em>sunto</em></h2>
     </div>
 
     <div class="spotlight-grid reveal" style="transition-delay:.08s">
       <div class="spot-cover">
-        <span class="spot-badge">Nuevo sencillo · 2026</span>
-        <img src="assets/de-vertice-a-vortice.jpg" alt="De Vértice a Vórtice">
+        <span class="spot-badge">Último sencillo · 2026</span>
+        <img src="assets/presunto-web.jpg" alt="Presunto">
       </div>
 
       <div class="spot-info">
-        <span class="spot-type">Sencillo · Purpulmate ft. Wayra</span>
-        <h3 class="spot-title">Mudar<br>de <em>piel</em></h3>
+        <span class="spot-type">Sencillo · Purpulmate ft. Samperro F1N0 · Magio Vol. 1</span>
+        <h3 class="spot-title">Somos todo<br>y <em>todos juntos</em></h3>
         <p class="spot-desc">
-          El nuevo sencillo. Una pieza de <b>boom bap rolo y paisa</b> — un viaje del punto fijo al remolino: el sonido de Bogotá girando sobre su propio eje.
+          Un <b>hip-hop de pulso cálido</b> —pianos suaves, bajo redondo— escrito desde la duda: los sueños empeñados, la vida por contratos y el ruido de vivir entre paradojas donde lo virtual es lo real.
         </p>
-        <p class="spot-desc">La música de Wayra entra como contrapeso y complemento del relato: un fraseo que se mueve entre lo introspectivo y lo telúrico, sumando textura y otra cadencia. Su voz amplía el viaje del vértice al vórtice — comparte el mismo eje, pero lo hace girar desde otro lugar, y le da a Mudar de piel ese pulso a dos voces que sostiene la canción.</p>
+        <p class="spot-desc">Frente a ese desgaste, la canción no busca un héroe. Ningún Atlas carga el planeta completo: lo que queda es la mano extendida y un coro que insiste — <b>no soy contra el mundo, somos todo y todos juntos</b>. Samperro F1N0 entra como segunda voz de ese mismo reclamo, y el estribillo se repite hasta volverse consigna colectiva.</p>
 
-        <audio id="dvv-audio" src="assets/de-vertice-a-vortice.mp3" preload="metadata"></audio>
-        <div class="player" data-audio="dvv-audio">
+        <blockquote class="spot-lyric">«No quiero que mi vida se resuma en un presunto.<br>No soy contra el mundo, somos todo y todos juntos.»</blockquote>
+
+        <audio id="presunto-audio" src="assets/presunto.mp3" preload="metadata"></audio>
+        <div class="player" data-audio="presunto-audio">
           <button class="player-play" aria-label="Reproducir / pausar">▶</button>
           <div class="player-wave" id="wave-spotlight"></div>
           <span class="player-meta"><span class="player-cur">0:00</span> / <span class="player-dur">--:--</span></span>
         </div>
 
         <div class="spot-links">
-          <a class="btn solid" href="https://open.spotify.com/intl-es/artist/0qL2PZw5RhaEzBYLLZbg0z" target="_blank" rel="noopener">Spotify <span class="arr">→</span></a>
+          <a class="btn solid" href="https://ditto.fm/presunto" target="_blank" rel="noopener">Escuchar Presunto <span class="arr">→</span></a>
+          <a class="btn" href="https://open.spotify.com/album/08HdoCdB1Hny2qFROcKw7T" target="_blank" rel="noopener">Spotify <span class="arr">→</span></a>
           <a class="btn" href="https://music.apple.com/co/artist/purpulmate/1586680865" target="_blank" rel="noopener">Apple Music <span class="arr">→</span></a>
           <a class="btn" href="https://www.youtube.com/@purpulmate" target="_blank" rel="noopener">YouTube <span class="arr">→</span></a>
         </div>
@@ -511,24 +524,47 @@
     <!-- Ficha técnica -->
     <div class="ficha reveal" style="transition-delay:.12s">
       <div class="ficha-top">
-        <div class="date">Estreno <em>18.06.26</em></div>
-        <p class="listen">Soltar el pasado y mudar de piel — caos, muerte y renacimiento constante.</p>
+        <div class="date">Estreno <em>06.08.26</em></div>
+        <p class="listen">Sobre la precariedad, la duda y lo que sostiene: la mano extendida hasta que alguien la extienda de vuelta.</p>
       </div>
       <dl class="meta-grid">
         <div><dt>Artista</dt><dd>Purpulmate</dd></div>
-        <div><dt>Colaboración</dt><dd>ft. Wayra</dd></div>
-        <div><dt>Género</dt><dd>Boom Bap · Hip-Hop</dd></div>
+        <div><dt>Colaboración</dt><dd>ft. Samperro F1N0</dd></div>
+        <div><dt>Género</dt><dd>Hip-Hop · Lo-Fi</dd></div>
         <div><dt>Producción</dt><dd>Producción propia</dd></div>
-        <div><dt>Origen</dt><dd>Bogotá · Colombia</dd></div>
-        <div><dt>Catálogo</dt><dd>PM-013 · Música Nacional Col.</dd></div>
+        <div><dt>Proyecto</dt><dd>El tiempo – Magio&nbsp;Vol.&nbsp;1</dd></div>
+        <div><dt>Catálogo</dt><dd>PM-014 · Música Nacional Col.</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- ════ §03 DISCOGRAFÍA ════ -->
+  <!-- ════ §03 PRÓXIMAMENTE ════ -->
+  <section class="wrap" data-screen-label="proximamente">
+    <div class="sec-head reveal">
+      <div class="sec-idx">§ 03 / Próximamente</div>
+      <h2 class="sec-title">El <em>tiempo</em></h2>
+    </div>
+
+    <div class="ficha reveal" style="transition-delay:.08s">
+      <div class="ficha-top">
+        <div class="date">Estreno <em>14.01.27</em></div>
+        <p class="listen">El primer volumen de <b>Magio</b>, el ciclo <em>Sampérnico</em>: rap introspectivo sobre el paso del tiempo, la duda y lo cotidiano, con poesía y guitarra sobre beats de producción propia.</p>
+      </div>
+      <dl class="meta-grid">
+        <div><dt>Formato</dt><dd>EP</dd></div>
+        <div><dt>Título</dt><dd>El tiempo – Magio&nbsp;Vol.&nbsp;1 (Sampérnico)</dd></div>
+        <div><dt>Adelantos</dt><dd>Como Samsa en el colchón · Presunto</dd></div>
+        <div><dt>Colaboración</dt><dd>ft. Samperro F1N0</dd></div>
+        <div><dt>Producción</dt><dd>Producción propia</dd></div>
+        <div><dt>Origen</dt><dd>Bogotá · Colombia</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ════ §04 DISCOGRAFÍA ════ -->
   <section class="wrap" data-screen-label="discografia">
     <div class="sec-head reveal">
-      <div class="sec-idx">§ 03 / Discografía</div>
+      <div class="sec-idx">§ 04 / Discografía</div>
       <h2 class="sec-title">Catálogo</h2>
     </div>
 
@@ -539,12 +575,16 @@
         <div class="disco-group-head">
           <span class="accent-bar" style="background:var(--cobalt)"></span>
           <span class="disco-group-label"><span class="co">Sencillos</span></span>
-          <span class="disco-group-sub">7 lanzamientos</span>
+          <span class="disco-group-sub">8 lanzamientos</span>
         </div>
         <div class="disco-grid">
           <div class="disco-item">
+            <div class="disco-cover-wrap" data-audio="assets/frag/presunto.wav"><img class="disco-cover" src="assets/presunto-web.jpg" alt="Presunto" loading="lazy"></div>
+            <div class="disco-meta"><div class="disco-title-label">Presunto <span class="disco-new">Nuevo</span></div><div class="disco-type-label">Sencillo · ft. Samperro F1N0 · Magio Vol. 1</div></div>
+          </div>
+          <div class="disco-item">
             <div class="disco-cover-wrap" data-audio="assets/frag/de-vertice-a-vortice.wav"><img class="disco-cover" src="assets/de-vertice-a-vortice.jpg" alt="De Vértice a Vórtice" loading="lazy"></div>
-            <div class="disco-meta"><div class="disco-title-label">De Vértice a Vórtice <span class="disco-new">Nuevo</span></div><div class="disco-type-label">Sencillo · ft. Wayra</div></div>
+            <div class="disco-meta"><div class="disco-title-label">De Vértice a Vórtice</div><div class="disco-type-label">Sencillo · ft. Wayra</div></div>
           </div>
           <div class="disco-item">
             <div class="disco-cover-wrap" data-audio="assets/frag/la-cueva.wav"><img class="disco-cover" src="assets/la-cueva.jpg" alt="La Cueva" loading="lazy"></div>
@@ -568,7 +608,7 @@
           </div>
           <div class="disco-item">
             <div class="disco-cover-wrap" data-audio="assets/frag/como-samsa.wav"><img class="disco-cover" src="assets/como-samsa.jpg" alt="Como Samsa en el Colchón" loading="lazy"></div>
-            <div class="disco-meta"><div class="disco-title-label">Como Samsa en el Colchón</div><div class="disco-type-label">Sencillo · ft. Samperro F1N0</div></div>
+            <div class="disco-meta"><div class="disco-title-label">Como Samsa en el Colchón</div><div class="disco-type-label">Sencillo · ft. Samperro F1N0 · Magio Vol. 1</div></div>
           </div>
         </div>
       </div>
@@ -654,10 +694,30 @@
     </div>
   </section>
 
-  <!-- ════ §04 GALERÍA ════ -->
+  <!-- ════ §05 EN VIVO ════ -->
+  <section class="wrap" data-screen-label="envivo">
+    <div class="sec-head reveal">
+      <div class="sec-idx">§ 05 / En vivo</div>
+      <h2 class="sec-title">En <em>vivo</em></h2>
+    </div>
+
+    <div class="live-list reveal" style="transition-delay:.06s">
+      <div class="live-row">
+        <div class="live-date">03<small>Dic · 2026</small></div>
+        <div>
+          <div class="live-name">La Poesía Salva — Afuera del Libro</div>
+          <div class="live-place">Poesía y música en vivo · Guitarra y voz</div>
+        </div>
+        <div class="live-city">Bogotá · COL</div>
+        <a class="live-cta" href="mailto:purpulmate@gmail.com?subject=Booking%20Purpulmate">Booking →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ §06 GALERÍA ════ -->
   <section class="wrap" data-screen-label="galeria">
     <div class="sec-head reveal">
-      <div class="sec-idx">§ 04 / Galería</div>
+      <div class="sec-idx">§ 06 / Galería</div>
       <h2 class="sec-title">Imágenes <em>de prensa</em></h2>
     </div>
 
@@ -673,16 +733,16 @@
         <img src="assets/photo-street.jpg" alt="Purpulmate en Bogotá" loading="lazy">
       </div>
       <div class="gallery-item sq">
-        <span class="gallery-tag">Identidad · PM-013</span>
+        <span class="gallery-tag">Identidad · PM-014</span>
         <img src="assets/cover-main.jpg" alt="Arte de marca Purpulmate" loading="lazy">
       </div>
     </div>
   </section>
 
-  <!-- ════ §05 PLATAFORMAS ════ -->
+  <!-- ════ §07 PLATAFORMAS ════ -->
   <section class="wrap" data-screen-label="plataformas">
     <div class="sec-head reveal">
-      <div class="sec-idx">§ 05 / Plataformas</div>
+      <div class="sec-idx">§ 07 / Plataformas</div>
       <h2 class="sec-title">Escúchalo <em>en</em></h2>
     </div>
 
@@ -715,7 +775,7 @@
       <div class="contact-grid">
         <div class="contact-left">
           <h2>Booking<br>&amp; <em>contacto</em></h2>
-          <a class="contact-email" href="/cdn-cgi/l/email-protection#e292979092978e8f839687a2858f838b8ecc818d8f"><span class="__cf_email__" data-cfemail="0373767173766f6e62776643646e626a6f2d606c6e">[email&#160;protected]</span></a>
+          <a class="contact-email" href="mailto:purpulmate@gmail.com">purpulmate@gmail.com</a>
           <p class="contact-city">Bogotá · Colombia · 2026</p>
           <div class="contact-socials">
             <a href="https://www.instagram.com/purpulmate" target="_blank" rel="noopener">@purpulmate</a>
@@ -732,7 +792,7 @@
 
     <div class="footer-credits">
       <p>PURPULMATE — Electronic Press Kit © 2026</p>
-      <p>Bogotá, Colombia · CAT PM-013</p>
+      <p>Bogotá, Colombia · CAT PM-014</p>
     </div>
   </section>
 
@@ -751,7 +811,7 @@
   <!-- ════ TWEAKS ════ -->
   <div id="tweaks-root"></div>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  <script>
     /* ── Barcode generator ── */
     function buildBarcode(containerId, barCount, minH, maxH) {
       const container = document.getElementById(containerId);
