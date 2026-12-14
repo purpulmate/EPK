@@ -328,7 +328,7 @@
     .session-card .session-frame { margin-bottom:12px; }
     .session-frame { position:relative; aspect-ratio:16/9; border:3px solid var(--ink); background:var(--ink); box-shadow:10px 10px 0 0 var(--cobalt); overflow:hidden; }
     .session-card:nth-child(2) .session-frame { box-shadow:10px 10px 0 0 var(--orange); }
-    .session-frame img, .session-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; object-fit:cover; }
+    .session-frame img, .session-frame video { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; object-fit:cover; }
     .session-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,rgba(28,26,24,0) 40%,rgba(28,26,24,.55)); border:0; cursor:pointer; padding:0; }
     .session-play span { width:74px; height:74px; border-radius:50%; background:var(--gold); border:3px solid var(--ink); display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:var(--ink); padding-left:5px; transition:transform .25s; }
     .session-play:hover span, .session-play:focus-visible span { transform:scale(1.1); }
@@ -336,6 +336,15 @@
     .session-title { font-family:var(--display); text-transform:uppercase; font-size:clamp(1.4rem,2.4vw,1.9rem); line-height:1; color:var(--ink); }
     .session-title em { font-style:normal; color:var(--orange); }
     .session-meta { font-family:var(--pixel); font-size:0.56rem; letter-spacing:0.03em; text-transform:uppercase; color:var(--ink-soft); margin-top:6px; }
+    .session-end { position:absolute; inset:0; z-index:3; display:none; align-items:center; justify-content:center; gap:10px; background:rgba(28,26,24,.72); color:var(--cream-2); font-family:var(--pixel); font-size:0.66rem; letter-spacing:0.03em; text-transform:uppercase; }
+    .session-end span { color:var(--gold); }
+    .session-frame.ended .session-end { display:flex; }
+    .session-frame.ended .session-play { display:none; }
+    .session-play { transition:opacity .25s; }
+    .session-frame.playing .session-play { opacity:0; background:none; }
+    .session-frame.playing:hover .session-play { opacity:1; }
+    .session-frame.playing .session-play span { font-size:0; padding-left:0; }
+    .session-frame.playing .session-play span::before { content:"❚❚"; font-size:1.1rem; letter-spacing:-2px; }
     .session-link { font-family:var(--pixel); font-size:0.56rem; letter-spacing:0.03em; text-transform:uppercase; color:var(--cobalt); align-self:flex-start; border-bottom:2px solid var(--cobalt); padding-bottom:2px; }
     .session-link:hover { color:var(--orange); border-color:var(--orange); }
     @media (max-width:760px) { .sessions-grid { grid-template-columns:1fr; } }
@@ -742,28 +751,30 @@
     <div class="sessions-grid reveal" style="transition-delay:.06s">
       <article class="session-card">
         <div class="session-frame" data-yt="YrFN9Sy7CQU">
-          <span class="session-badge">Sesión · 11.12.26</span>
-          <img src="assets/sesion-nunca-fuimos.jpg" alt="Nunca Fuimos al Mar — sesión en vivo de Purpulmate" loading="lazy">
+          <span class="session-badge">Preview · Sesión 11.12.26</span>
+          <video src="assets/sesion-nunca-fuimos-preview.mp4" poster="assets/sesion-nunca-fuimos.jpg" preload="none" playsinline aria-label="Nunca Fuimos al Mar — preview de la sesión en vivo de Purpulmate"></video>
+          <a class="session-end" href="https://youtu.be/YrFN9Sy7CQU" target="_blank" rel="noopener">Ver sesión completa <span>→</span></a>
           <button class="session-play" aria-label="Reproducir Nunca Fuimos al Mar"><span>▶</span></button>
         </div>
         <div>
           <h3 class="session-title">Nunca fuimos <em>al mar</em></h3>
           <p class="session-meta">Versión de JPV · Guitarra y voz · Bogotá</p>
         </div>
-        <a class="session-link" href="https://youtu.be/YrFN9Sy7CQU" target="_blank" rel="noopener">Ver en YouTube →</a>
+        <a class="session-link" href="https://youtu.be/YrFN9Sy7CQU" target="_blank" rel="noopener">Sesión completa en YouTube →</a>
       </article>
 
       <article class="session-card">
         <div class="session-frame" data-yt="PA0dKFCTRug">
-          <span class="session-badge">Sesión · 04.12.26</span>
-          <img src="assets/sesion-don-alirio.jpg" alt="Don Alirio — sesión en vivo de Purpulmate" loading="lazy">
+          <span class="session-badge">Preview · Sesión 04.12.26</span>
+          <video src="assets/sesion-don-alirio-preview.mp4" poster="assets/sesion-don-alirio.jpg" preload="none" playsinline aria-label="Don Alirio — preview de la sesión en vivo de Purpulmate"></video>
+          <a class="session-end" href="https://youtu.be/PA0dKFCTRug" target="_blank" rel="noopener">Ver sesión completa <span>→</span></a>
           <button class="session-play" aria-label="Reproducir Don Alirio"><span>▶</span></button>
         </div>
         <div>
           <h3 class="session-title">Don <em>Alirio</em></h3>
           <p class="session-meta">Versión de El Caribefunk · Guitarra, voz y bajo · Bogotá</p>
         </div>
-        <a class="session-link" href="https://youtu.be/PA0dKFCTRug" target="_blank" rel="noopener">Ver en YouTube →</a>
+        <a class="session-link" href="https://youtu.be/PA0dKFCTRug" target="_blank" rel="noopener">Sesión completa en YouTube →</a>
       </article>
     </div>
   </section>
@@ -1185,13 +1196,24 @@
   </script>
 
   <script>
-    /* ── Sesiones en vivo: carga el video de YouTube solo al hacer clic ── */
+    /* ── Sesiones en vivo: preview liviano (~20 s con sonido) al hacer clic ── */
     document.querySelectorAll('.session-frame[data-yt]').forEach(function (f) {
+      var v = f.querySelector('video');
       f.querySelector('.session-play').addEventListener('click', function () {
-        document.querySelectorAll('audio').forEach(function (a) { a.pause(); });
-        var t = f.querySelector('img').alt;
-        f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + f.dataset.yt + '?autoplay=1&rel=0" title="' + t + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        if (v.paused) {
+          document.querySelectorAll('audio, .session-frame video').forEach(function (m) { if (m !== v) m.pause(); });
+          f.classList.remove('ended');
+          if (v.ended) v.currentTime = 0;
+          v.play();
+        } else { v.pause(); }
       });
+      v.addEventListener('play',  function () { f.classList.add('playing'); });
+      v.addEventListener('pause', function () { f.classList.remove('playing'); });
+      v.addEventListener('ended', function () { f.classList.remove('playing'); f.classList.add('ended'); });
+    });
+    /* si suena un audio del catálogo, pausar los previews */
+    document.querySelectorAll('audio').forEach(function (a) {
+      a.addEventListener('play', function () { document.querySelectorAll('.session-frame video').forEach(function (m) { m.pause(); }); });
     });
   </script>
 </body>
