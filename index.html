@@ -350,9 +350,19 @@
     .session-frame.playing:hover .session-play { opacity:1; }
     .session-frame.playing .session-play span { font-size:0; padding-left:0; }
     .session-frame.playing .session-play span::before { content:"❚❚"; font-size:1.1rem; letter-spacing:-2px; }
+    .session-yt { display:flex; align-items:center; gap:16px; border:3px solid var(--ink); background:var(--cream-2); padding:10px 16px 10px 10px; color:var(--ink); transition:transform .2s, box-shadow .2s; }
+    .session-yt:hover { transform:translate(-2px,-2px); box-shadow:5px 5px 0 0 #FF0000; }
+    .session-yt-thumb { position:relative; flex:0 0 auto; width:132px; aspect-ratio:16/9; border:2px solid var(--ink); overflow:hidden; background:var(--ink); }
+    .session-yt-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .session-yt-thumb svg { position:absolute; left:50%; top:50%; width:34px; height:24px; transform:translate(-50%,-50%); filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+    .session-yt-dur { position:absolute; right:4px; bottom:4px; background:rgba(0,0,0,.82); color:#fff; font-family:var(--body); font-weight:700; font-size:0.66rem; padding:1px 4px; border-radius:3px; }
+    .session-yt-txt { display:flex; flex-direction:column; gap:5px; flex:1; min-width:0; }
+    .session-yt-txt b { font-family:var(--display); text-transform:uppercase; font-weight:400; font-size:1.15rem; line-height:1; }
+    .session-yt-txt small { font-family:var(--pixel); font-size:0.54rem; letter-spacing:0.03em; text-transform:uppercase; color:var(--ink-soft); }
+    .session-yt-arr { font-family:var(--pixel); color:#FF0000; font-size:0.9rem; }
     .session-link { font-family:var(--pixel); font-size:0.56rem; letter-spacing:0.03em; text-transform:uppercase; color:var(--cobalt); align-self:flex-start; border-bottom:2px solid var(--cobalt); padding-bottom:2px; }
     .session-link:hover { color:var(--orange); border-color:var(--orange); }
-    @media (max-width:760px) { .sessions-grid { grid-template-columns:1fr; } }
+    @media (max-width:760px) { .sessions-grid { grid-template-columns:1fr; } .session-yt-thumb { width:104px; } .session-yt { gap:12px; } }
 
     /* ── Plataformas grid ── */
     .platforms-grid { display:flex; flex-wrap:wrap; gap:11px; }
@@ -765,7 +775,11 @@
           <h3 class="session-title">Nunca fuimos <em>al mar</em></h3>
           <p class="session-meta">Versión de JPV · Guitarra y voz · Bogotá</p>
         </div>
-        <a class="session-link" href="https://youtu.be/YrFN9Sy7CQU" target="_blank" rel="noopener">Sesión completa en YouTube →</a>
+        <a class="session-yt" href="https://youtu.be/YrFN9Sy7CQU" target="_blank" rel="noopener" aria-label="Escuchar la sesión completa de Nunca Fuimos al Mar en YouTube">
+          <span class="session-yt-thumb"><img src="assets/sesion-nunca-fuimos.jpg" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg><span class="session-yt-dur">2:05</span></span>
+          <span class="session-yt-txt"><b>Escúchala completa</b><small>en YouTube · Purpulmate</small></span>
+          <span class="session-yt-arr">→</span>
+        </a>
       </article>
 
       <article class="session-card">
@@ -779,7 +793,11 @@
           <h3 class="session-title">Don <em>Alirio</em></h3>
           <p class="session-meta">Versión de El Caribefunk · Guitarra, voz y bajo · Bogotá</p>
         </div>
-        <a class="session-link" href="https://youtu.be/PA0dKFCTRug" target="_blank" rel="noopener">Sesión completa en YouTube →</a>
+        <a class="session-yt" href="https://youtu.be/PA0dKFCTRug" target="_blank" rel="noopener" aria-label="Escuchar la sesión completa de Don Alirio en YouTube">
+          <span class="session-yt-thumb"><img src="assets/sesion-don-alirio.jpg" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg><span class="session-yt-dur">2:05</span></span>
+          <span class="session-yt-txt"><b>Escúchala completa</b><small>en YouTube · Purpulmate</small></span>
+          <span class="session-yt-arr">→</span>
+        </a>
       </article>
     </div>
   </section>
