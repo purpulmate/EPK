@@ -329,6 +329,10 @@
 
     /* ── Sesiones en vivo ── */
     .sessions-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(22px,3.4vw,40px); }
+    .sessions-intro { display:flex; flex-direction:column; align-items:flex-start; gap:12px; max-width:760px; margin-bottom:clamp(26px,4vw,40px); }
+    .sessions-intro-tag { font-family:var(--pixel); font-size:0.58rem; letter-spacing:0.03em; text-transform:uppercase; background:var(--gold); color:var(--ink); border:2px solid var(--ink); padding:7px 11px; }
+    .sessions-intro p { font-family:var(--body); font-size:clamp(1rem,1.5vw,1.12rem); line-height:1.55; color:var(--ink); text-wrap:pretty; }
+    .sessions-intro p b { color:var(--cobalt); }
     .session-card { display:flex; flex-direction:column; gap:14px; }
     .session-card .session-frame { margin-bottom:12px; }
     .session-frame { position:relative; aspect-ratio:16/9; border:3px solid var(--ink); background:var(--ink); box-shadow:10px 10px 0 0 var(--cobalt); overflow:hidden; }
@@ -763,6 +767,11 @@
       <h2 class="sec-title">Sesiones <em>en vivo</em></h2>
     </div>
 
+    <div class="sessions-intro reveal">
+      <span class="sessions-intro-tag">Cierre de año · Covers 2026</span>
+      <p>Para cerrar el año, Purpulmate está grabando una serie de <b>covers en sesión en vivo</b>: canciones de otros artistas que lo han acompañado, llevadas a su sonido rolo caliente con guitarra y voz. Nuevas sesiones van saliendo en YouTube.</p>
+    </div>
+
     <div class="sessions-grid reveal" style="transition-delay:.06s">
       <article class="session-card">
         <div class="session-frame" data-yt="YrFN9Sy7CQU">
@@ -773,7 +782,7 @@
         </div>
         <div>
           <h3 class="session-title">Nunca fuimos <em>al mar</em></h3>
-          <p class="session-meta">Versión de JPV · Guitarra y voz · Bogotá</p>
+          <p class="session-meta">Cover de JPV · Guitarra y voz · Bogotá</p>
         </div>
         <a class="session-yt" href="https://youtu.be/YrFN9Sy7CQU" target="_blank" rel="noopener" aria-label="Escuchar la sesión completa de Nunca Fuimos al Mar en YouTube">
           <span class="session-yt-thumb"><img src="assets/sesion-nunca-fuimos.jpg" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg><span class="session-yt-dur">2:05</span></span>
@@ -791,7 +800,7 @@
         </div>
         <div>
           <h3 class="session-title">Don <em>Alirio</em></h3>
-          <p class="session-meta">Versión de El Caribefunk · Guitarra, voz y bajo · Bogotá</p>
+          <p class="session-meta">Cover de El Caribefunk · Guitarra, voz y bajo · Bogotá</p>
         </div>
         <a class="session-yt" href="https://youtu.be/PA0dKFCTRug" target="_blank" rel="noopener" aria-label="Escuchar la sesión completa de Don Alirio en YouTube">
           <span class="session-yt-thumb"><img src="assets/sesion-don-alirio.jpg" alt="" loading="lazy"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg><span class="session-yt-dur">2:05</span></span>
